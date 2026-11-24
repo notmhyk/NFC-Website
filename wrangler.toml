@@ -1,0 +1,15 @@
+# Cloudflare Pages configuration for NFC Digital Card Generator
+
+name = "nfc-digital-card"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "public"
+
+# Cloudflare D1 database binding
+# 1. Create the database once: npx wrangler d1 create nfc-cards-db
+# 2. Copy the database_id printed by Wrangler and replace the placeholder below.
+# 3. For production, also bind DB to nfc-cards-db in the Cloudflare Pages dashboard
+#    under Settings -> Functions -> D1 database bindings.
+[[d1_databases]]
+binding = "DB"
+database_name = "nfc-cards-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

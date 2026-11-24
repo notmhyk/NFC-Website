@@ -1,0 +1,10 @@
+# Local secrets and Wrangler state
+.dev.vars
+.wrangler/
+
+# Dependencies
+node_modules/
+
+# OS metadata
+.DS_Store
+Thumbs.db

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Sign In - NFC Cards</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <script src="/js/admin-login.js" defer></script>
+</head>
+<body class="admin-body login-body">
+  <main class="login-page">
+    <section class="login-panel" aria-labelledby="login-heading">
+      <h1 id="login-heading" class="login-heading">Admin Sign In</h1>
+      <p class="login-note">Enter your admin password to manage client cards.</p>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="field">
+          <label for="password" class="field-label">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            class="input"
+            autocomplete="current-password"
+            required
+            autofocus
+          >
+        </div>
+
+        <div id="login-error" class="form-alert form-alert-error" role="alert" aria-live="polite" hidden></div>
+
+        <button id="login-submit" type="submit" class="btn btn-primary btn-full">Sign In</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

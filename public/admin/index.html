@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>NFC Cards - Admin</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/card.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <script src="/js/icons.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <a href="#list" id="brand-home-link" class="admin-brand">NFC Cards</a>
+      <div class="admin-header-actions">
+        <button type="button" id="btn-new-client" class="btn btn-primary">
+          <span class="btn-icon" data-icon="plus"></span>
+          <span>New Client</span>
+        </button>
+        <button type="button" id="btn-sign-out" class="btn btn-outline">
+          <span class="btn-icon" data-icon="logout"></span>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+    <!-- View A: Client List View -->
+    <section id="view-list" class="admin-view" aria-label="Clients">
+      <div class="list-toolbar">
+        <div class="search-field">
+          <span class="search-icon" data-icon="search"></span>
+          <input
+            type="search"
+            id="search-input"
+            class="input search-input"
+            placeholder="Search by name, slug, company, or title"
+            aria-label="Search clients"
+            autocomplete="off"
+          >
+        </div>
+        <div id="client-count" class="client-count" aria-live="polite"></div>
+      </div>
+
+      <div id="client-loading" class="state-message" hidden>Loading clients...</div>
+
+      <div id="client-empty" class="empty-state" hidden>
+        <p id="client-empty-text" class="empty-state-text">No clients yet.</p>
+        <button type="button" id="btn-empty-new" class="btn btn-primary">
+          <span class="btn-icon" data-icon="plus"></span>
+          <span>New Client</span>
+        </button>
+      </div>
+
+      <div id="client-table-wrap" class="client-table-wrap" hidden>
+        <table class="client-table">
+          <thead>
+            <tr>
+              <th scope="col">Client</th>
+              <th scope="col" class="col-views">Views</th>
+              <th scope="col" class="col-status">Status</th>
+              <th scope="col" class="col-actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="client-list-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- View B: Create / Edit Client View -->
+    <section id="view-editor" class="admin-view" aria-labelledby="editor-title" hidden>
+      <div class="editor-topbar">
+        <div class="editor-topbar-left">
+          <button type="button" id="btn-back" class="btn btn-outline">Back to Clients</button>
+          <h1 id="editor-title" class="editor-heading">New Client</h1>
+        </div>
+        <label class="toggle-control editor-status-toggle" for="field-is-active">
+          <input type="checkbox" id="field-is-active" checked>
+          <span id="field-is-active-label">Active</span>
+        </label>
+      </div>
+
+      <div class="editor-split">
+        <!-- Left column: Form -->
+        <div class="editor-form-col">
+          <form id="client-form" class="client-form" novalidate>
+            <div id="form-error-summary" class="form-alert form-alert-error" role="alert" aria-live="polite" hidden></div>
+
+            <!-- Profile -->
+            <fieldset class="form-section">
+              <legend class="form-section-title">Profile</legend>
+
+              <div class="field">
+                <span class="field-label">Photo</span>
+                <div class="photo-uploader">
+                  <div id="photo-preview-box" class="photo-preview-box" aria-hidden="true"></div>
+                  <div class="photo-uploader-controls">
+                    <div class="photo-uploader-buttons">
+                      <input type="file" id="field-photo-input" accept="image/*" class="sr-only">
+                      <label for="field-photo-input" class="btn btn-outline">Upload Photo</label>
+                      <button type="button" id="btn-remove-photo" class="btn btn-outline" hidden>Remove Photo</button>
+                    </div>
+                    <p id="photo-meta" class="field-hint">Resized automatically to max 400x400px JPEG.</p>
+                  </div>
+                </div>
+                <p class="field-error" data-error-for="photo" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="field-full-name" class="field-label">Full Name <span class="required-mark">*</span></label>
+                <input type="text" id="field-full-name" name="full_name" class="input" maxlength="100" required autocomplete="off">
+                <p class="field-error" data-error-for="full_name" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="field-slug" class="field-label">Slug</label>
+                <input type="text" id="field-slug" name="slug" class="input" maxlength="80" placeholder="john-magdangal" autocomplete="off" spellcheck="false">
+                <p id="slug-preview" class="field-hint"></p>
+                <p class="field-error" data-error-for="slug" hidden></p>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="field-title" class="field-label">Job Title</label>
+                  <input type="text" id="field-title" name="title" class="input" maxlength="100" autocomplete="off">
+                  <p class="field-error" data-error-for="title" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="field-company" class="field-label">Company</label>
+                  <input type="text" id="field-company" name="company" class="input" maxlength="100" autocomplete="off">
+                  <p class="field-error" data-error-for="company" hidden></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="field-bio" class="field-label">Short Bio</label>
+                  <span id="bio-count" class="char-counter">0 / 280</span>
+                </div>
+                <textarea id="field-bio" name="bio" class="input textarea" rows="3" maxlength="280"></textarea>
+                <p class="field-error" data-error-for="bio" hidden></p>
+              </div>
+            </fieldset>
+
+            <!-- Contact Details -->
+            <fieldset class="form-section">
+              <legend class="form-section-title">Contact Details</legend>
+
+              <div class="field">
+                <div class="repeatable-header">
+                  <span class="field-label">Phones (up to 5)</span>
+                  <button type="button" id="btn-add-phone" class="btn btn-outline btn-sm">
+                    <span class="btn-icon" data-icon="plus"></span>
+                    <span>Add Phone</span>
+                  </button>
+                </div>
+                <div id="phones-list" class="repeatable-list"></div>
+                <datalist id="phone-label-presets">
+                  <option value="Mobile"></option>
+                  <option value="Work"></option>
+                  <option value="Home"></option>
+                </datalist>
+                <p class="field-error" data-error-for="phones" hidden></p>
+              </div>
+
+              <div class="field">
+                <div class="repeatable-header">
+                  <span class="field-label">Emails (up to 5)</span>
+                  <button type="button" id="btn-add-email" class="btn btn-outline btn-sm">
+                    <span class="btn-icon" data-icon="plus"></span>
+                    <span>Add Email</span>
+                  </button>
+                </div>
+                <div id="emails-list" class="repeatable-list"></div>
+                <datalist id="email-label-presets">
+                  <option value="Work"></option>
+                  <option value="Personal"></option>
+                </datalist>
+                <p class="field-error" data-error-for="emails" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="field-website" class="field-label">Website URL</label>
+                <input type="url" id="field-website" name="website" class="input" maxlength="300" placeholder="https://example.com" autocomplete="off">
+                <p class="field-error" data-error-for="website" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="field-address" class="field-label">Address</label>
+                <input type="text" id="field-address" name="address" class="input" maxlength="240" placeholder="Makati City, Metro Manila, Philippines" autocomplete="off">
+                <p class="field-error" data-error-for="address" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="field-maps-url" class="field-label">Google Maps URL</label>
+                <input type="url" id="field-maps-url" name="maps_url" class="input" maxlength="500" placeholder="https://maps.google.com/?q=..." autocomplete="off">
+                <p class="field-error" data-error-for="maps_url" hidden></p>
+              </div>
+            </fieldset>
+
+            <!-- Social Links -->
+            <fieldset class="form-section">
+              <legend class="form-section-title">Social Links</legend>
+              <p class="field-error" data-error-for="socials" hidden></p>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="social-linkedin" class="field-label">LinkedIn</label>
+                  <input type="url" id="social-linkedin" data-social="linkedin" class="input" maxlength="300" placeholder="https://linkedin.com/in/..." autocomplete="off">
+                  <p class="field-error" data-error-for="socials.linkedin" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="social-facebook" class="field-label">Facebook</label>
+                  <input type="url" id="social-facebook" data-social="facebook" class="input" maxlength="300" placeholder="https://facebook.com/..." autocomplete="off">
+                  <p class="field-error" data-error-for="socials.facebook" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="social-instagram" class="field-label">Instagram</label>
+                  <input type="url" id="social-instagram" data-social="instagram" class="input" maxlength="300" placeholder="https://instagram.com/..." autocomplete="off">
+                  <p class="field-error" data-error-for="socials.instagram" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="social-tiktok" class="field-label">TikTok</label>
+                  <input type="url" id="social-tiktok" data-social="tiktok" class="input" maxlength="300" placeholder="https://tiktok.com/@..." autocomplete="off">
+                  <p class="field-error" data-error-for="socials.tiktok" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="social-x" class="field-label">X</label>
+                  <input type="url" id="social-x" data-social="x" class="input" maxlength="300" placeholder="https://x.com/..." autocomplete="off">
+                  <p class="field-error" data-error-for="socials.x" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="social-youtube" class="field-label">YouTube</label>
+                  <input type="url" id="social-youtube" data-social="youtube" class="input" maxlength="300" placeholder="https://youtube.com/@..." autocomplete="off">
+                  <p class="field-error" data-error-for="socials.youtube" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="social-whatsapp" class="field-label">WhatsApp</label>
+                  <input type="text" id="social-whatsapp" data-social="whatsapp" class="input" maxlength="100" placeholder="+639175550142 or https://wa.me/..." autocomplete="off">
+                  <p class="field-error" data-error-for="socials.whatsapp" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="social-messenger" class="field-label">Messenger</label>
+                  <input type="text" id="social-messenger" data-social="messenger" class="input" maxlength="100" placeholder="username or https://m.me/..." autocomplete="off">
+                  <p class="field-error" data-error-for="socials.messenger" hidden></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Custom Links -->
+            <fieldset class="form-section">
+              <legend class="form-section-title">Custom Links</legend>
+              <div class="field">
+                <div class="repeatable-header">
+                  <span class="field-label">Links (up to 3)</span>
+                  <button type="button" id="btn-add-link" class="btn btn-outline btn-sm">
+                    <span class="btn-icon" data-icon="plus"></span>
+                    <span>Add Link</span>
+                  </button>
+                </div>
+                <div id="custom-links-list" class="repeatable-list"></div>
+                <p class="field-error" data-error-for="custom_links" hidden></p>
+              </div>
+            </fieldset>
+
+            <!-- Appearance -->
+            <fieldset class="form-section form-section-last">
+              <legend class="form-section-title">Appearance</legend>
+
+              <div class="field">
+                <span class="field-label">Theme</span>
+                <div class="segmented-control" role="radiogroup" aria-label="Card theme">
+                  <label class="segmented-option">
+                    <input type="radio" name="theme" value="light" checked>
+                    <span>Light</span>
+                  </label>
+                  <label class="segmented-option">
+                    <input type="radio" name="theme" value="dark">
+                    <span>Dark</span>
+                  </label>
+                  <label class="segmented-option">
+                    <input type="radio" name="theme" value="color">
+                    <span>Color</span>
+                  </label>
+                </div>
+                <p class="field-error" data-error-for="theme" hidden></p>
+              </div>
+
+              <div id="brand-color-group" class="field brand-color-field">
+                <label for="field-brand-color" class="field-label">Brand Color</label>
+                <div class="color-input-row">
+                  <input type="color" id="field-brand-color-picker" class="color-swatch" value="#141414" aria-label="Brand color picker">
+                  <input type="text" id="field-brand-color" name="brand_color" class="input color-hex-input" value="#141414" maxlength="7" placeholder="#141414" spellcheck="false" autocomplete="off">
+                </div>
+                <p id="brand-color-hint" class="field-hint">Used as the card background when the Color theme is selected.</p>
+                <p class="field-error" data-error-for="brand_color" hidden></p>
+              </div>
+            </fieldset>
+
+            <div class="form-actions">
+              <button type="submit" id="btn-save-client" class="btn btn-primary">Save Client</button>
+              <button type="button" id="btn-cancel-edit" class="btn btn-outline">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right column: Live Preview -->
+        <aside class="editor-preview-col" aria-label="Live card preview">
+          <div class="preview-sticky">
+            <div class="preview-header">
+              <span class="preview-label">Live Preview</span>
+              <span id="preview-url" class="preview-url"></span>
+            </div>
+            <div class="preview-frame">
+              <div id="live-preview-root"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Flat Delete Confirmation Dialog -->
+  <div id="delete-dialog" class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="delete-dialog-title" hidden>
+    <div class="confirm-dialog-panel">
+      <h2 id="delete-dialog-title" class="confirm-dialog-title">Delete Client</h2>
+      <p id="delete-dialog-body" class="confirm-dialog-body"></p>
+      <div class="confirm-dialog-actions">
+        <button type="button" id="btn-confirm-delete" class="btn btn-danger">Delete</button>
+        <button type="button" id="btn-cancel-delete" class="btn btn-outline">Cancel</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

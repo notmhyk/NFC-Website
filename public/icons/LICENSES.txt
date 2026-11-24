@@ -1,0 +1,54 @@
+Icon Licenses and Attributions
+==============================
+
+All SVG icons in this directory were downloaded directly from their upstream
+open-source repositories and cleaned for inline usage (removed XML declarations,
+comments, root width/height/class attributes, and redundant title tags; preserved
+viewBox and vector geometry; applied currentColor, aria-hidden="true", and
+focusable="false").
+
+1. Brand Icons (8 files)
+------------------------
+Source: simple-icons (https://github.com/simple-icons/simple-icons)
+License: CC0-1.0 Universal (Public Domain Dedication)
+License URL: https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md
+
+- linkedin.svg (upstream: linkedin.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/linkedin.svg
+- facebook.svg (upstream: facebook.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/facebook.svg
+- instagram.svg (upstream: instagram.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/instagram.svg
+- tiktok.svg (upstream: tiktok.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/tiktok.svg
+- x.svg (upstream: x.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/x.svg
+- youtube.svg (upstream: youtube.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/youtube.svg
+- whatsapp.svg (upstream: whatsapp.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/whatsapp.svg
+- messenger.svg (upstream: messenger.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/messenger.svg
+
+2. UI Icons (15 files)
+----------------------
+Source: lucide-static / Lucide Icons (https://github.com/lucide-icons/lucide)
+License: ISC License
+License URL: https://github.com/lucide-icons/lucide/blob/main/LICENSE
+
+ISC License Notice:
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part
+of Feather (MIT). All other copyright (c) for Lucide are held by Lucide
+Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+- phone.svg (upstream: phone.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/phone.svg
+- message.svg (upstream: message-square.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/message-square.svg
+- mail.svg (upstream: mail.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/mail.svg
+- globe.svg (upstream: globe.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/globe.svg
+- map-pin.svg (upstream: map-pin.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/map-pin.svg
+- download.svg (upstream: download.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/download.svg
+- copy.svg (upstream: copy.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/copy.svg
+- search.svg (upstream: search.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/search.svg
+- edit.svg (upstream: pencil.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/pencil.svg
+- trash.svg (upstream: trash-2.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/trash-2.svg
+- eye.svg (upstream: eye.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/eye.svg
+- link.svg (upstream: link.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/link.svg
+- qr-code.svg (upstream: qr-code.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/qr-code.svg
+- plus.svg (upstream: plus.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/plus.svg
+- logout.svg (upstream: log-out.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/log-out.svg
