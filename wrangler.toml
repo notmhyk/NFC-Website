@@ -12,4 +12,4 @@ pages_build_output_dir = "public"
 [[d1_databases]]
 binding = "DB"
 database_name = "nfc-cards-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "252d1c7c-6a5a-49fe-b010-f6030342757d"
