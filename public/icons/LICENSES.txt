@@ -52,3 +52,81 @@ copyright notice and this permission notice appear in all copies.
 - qr-code.svg (upstream: qr-code.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/qr-code.svg
 - plus.svg (upstream: plus.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/plus.svg
 - logout.svg (upstream: log-out.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/log-out.svg
+
+3. Additional Brand Icons (54 files)
+------------------------------------
+Source: simple-icons (https://github.com/simple-icons/simple-icons)
+License: CC0-1.0 Universal (Public Domain Dedication)
+License URL: https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md
+
+- viber.svg (upstream: viber.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/viber.svg
+- telegram.svg (upstream: telegram.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/telegram.svg
+- signal.svg (upstream: signal.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/signal.svg
+- line.svg (upstream: line.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/line.svg
+- kakaotalk.svg (upstream: kakaotalk.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/kakaotalk.svg
+- wechat.svg (upstream: wechat.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/wechat.svg
+- threads.svg (upstream: threads.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/threads.svg
+- snapchat.svg (upstream: snapchat.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/snapchat.svg
+- pinterest.svg (upstream: pinterest.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/pinterest.svg
+- reddit.svg (upstream: reddit.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/reddit.svg
+- tumblr.svg (upstream: tumblr.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/tumblr.svg
+- bluesky.svg (upstream: bluesky.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/bluesky.svg
+- mastodon.svg (upstream: mastodon.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/mastodon.svg
+- vimeo.svg (upstream: vimeo.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/vimeo.svg
+- discord.svg (upstream: discord.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/discord.svg
+- twitch.svg (upstream: twitch.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/twitch.svg
+- kick.svg (upstream: kick.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/kick.svg
+- steam.svg (upstream: steam.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/steam.svg
+- roblox.svg (upstream: roblox.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/roblox.svg
+- itch-io.svg (upstream: itchdotio.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/itchdotio.svg
+- rumble.svg (upstream: rumble.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/rumble.svg
+- playstation.svg (upstream: playstation.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/playstation.svg
+- epic-games.svg (upstream: epicgames.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/epicgames.svg
+- battlenet.svg (upstream: battledotnet.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/battledotnet.svg
+- riot-games.svg (upstream: riotgames.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/riotgames.svg
+- github.svg (upstream: github.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/github.svg
+- gitlab.svg (upstream: gitlab.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/gitlab.svg
+- behance.svg (upstream: behance.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/behance.svg
+- dribbble.svg (upstream: dribbble.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/dribbble.svg
+- medium.svg (upstream: medium.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/medium.svg
+- substack.svg (upstream: substack.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/substack.svg
+- notion.svg (upstream: notion.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/notion.svg
+- google-drive.svg (upstream: googledrive.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/googledrive.svg
+- calendly.svg (upstream: calendly.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/calendly.svg
+- cal-com.svg (upstream: caldotcom.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/caldotcom.svg
+- fiverr.svg (upstream: fiverr.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/fiverr.svg
+- upwork.svg (upstream: upwork.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/upwork.svg
+- freelancer.svg (upstream: freelancer.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/freelancer.svg
+- tripadvisor.svg (upstream: tripadvisor.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/tripadvisor.svg
+- spotify.svg (upstream: spotify.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/spotify.svg
+- apple-music.svg (upstream: applemusic.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/applemusic.svg
+- soundcloud.svg (upstream: soundcloud.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/soundcloud.svg
+- bandcamp.svg (upstream: bandcamp.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/bandcamp.svg
+- patreon.svg (upstream: patreon.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/patreon.svg
+- ko-fi.svg (upstream: kofi.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/kofi.svg
+- buy-me-a-coffee.svg (upstream: buymeacoffee.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/buymeacoffee.svg
+- etsy.svg (upstream: etsy.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/etsy.svg
+- shopee.svg (upstream: shopee.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/shopee.svg
+- paypal.svg (upstream: paypal.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/paypal.svg
+- wise.svg (upstream: wise.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/wise.svg
+- cash-app.svg (upstream: cashapp.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/cashapp.svg
+- venmo.svg (upstream: venmo.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/venmo.svg
+- foodpanda.svg (upstream: foodpanda.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/foodpanda.svg
+- waze.svg (upstream: waze.svg) -- https://cdn.jsdelivr.net/npm/simple-icons@13/icons/waze.svg
+
+4. Additional UI Icons (10 files)
+---------------------------------
+Source: lucide-static / Lucide Icons (https://github.com/lucide-icons/lucide)
+License: ISC License
+License URL: https://github.com/lucide-icons/lucide/blob/main/LICENSE
+
+- message-circle.svg (upstream: message-circle.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/message-circle.svg
+- at-sign.svg (upstream: at-sign.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/at-sign.svg
+- gamepad.svg (upstream: gamepad-2.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/gamepad-2.svg
+- shopping-bag.svg (upstream: shopping-bag.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/shopping-bag.svg
+- briefcase.svg (upstream: briefcase.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/briefcase.svg
+- star.svg (upstream: star.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/star.svg
+- wallet.svg (upstream: wallet.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/wallet.svg
+- landmark.svg (upstream: landmark.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/landmark.svg
+- utensils.svg (upstream: utensils.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/utensils.svg
+- calendar.svg (upstream: calendar.svg) -- https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/calendar.svg

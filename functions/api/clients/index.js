@@ -12,6 +12,7 @@ import {
   RESERVED_SLUGS,
   validateClientInput,
   rowToClientDTO,
+  serializeSocialsForDb,
 } from '../../../lib/validation.js';
 
 /**
@@ -188,7 +189,7 @@ export async function onRequestPost(context) {
         data.website,
         data.address,
         data.maps_url,
-        JSON.stringify(data.socials),
+        serializeSocialsForDb(data.socials, data.extra_links),
         JSON.stringify(data.custom_links),
         data.theme,
         data.brand_color,

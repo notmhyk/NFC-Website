@@ -7,8 +7,11 @@
   <title>NFC Cards - Admin</title>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/card.css">
+  <link rel="stylesheet" href="/css/extra-links.css">
   <link rel="stylesheet" href="/css/admin.css">
   <script src="/js/icons.js" defer></script>
+  <script src="/js/platforms.js" defer></script>
+  <script src="/js/admin-extra-links.js" defer></script>
   <script src="/js/admin.js" defer></script>
 </head>
 <body class="admin-body">
@@ -274,6 +277,22 @@
                 </div>
                 <div id="custom-links-list" class="repeatable-list"></div>
                 <p class="field-error" data-error-for="custom_links" hidden></p>
+              </div>
+            </fieldset>
+
+            <!-- More Platforms & Links -->
+            <fieldset class="form-section" id="extra-links-section">
+              <legend class="form-section-title">More Platforms &amp; Links</legend>
+              <div class="field">
+                <div class="repeatable-header">
+                  <span class="field-label">Platform Links (up to 30)</span>
+                  <button type="button" id="btn-add-extra-link" class="btn btn-outline btn-sm">
+                    <span class="btn-icon" data-icon="plus"></span>
+                    <span>Add Platform Link</span>
+                  </button>
+                </div>
+                <div id="extra-links-list" class="repeatable-list"></div>
+                <p class="field-error" data-error-for="extra_links" hidden></p>
               </div>
             </fieldset>
 

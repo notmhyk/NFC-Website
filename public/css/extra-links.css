@@ -1,0 +1,140 @@
+/* Extra Platform Links -- Flat Editorial Minimalism */
+
+.nfc-extra-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.nfc-extra-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
+}
+
+.nfc-extra-item:hover {
+  background-color: var(--surface-subtle);
+  border-color: var(--text-muted);
+}
+
+.nfc-extra-item:active {
+  opacity: 0.85;
+}
+
+.nfc-extra-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.nfc-extra-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.nfc-extra-text .nfc-extra-label {
+  flex: 0 0 auto;
+}
+
+.nfc-extra-value {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+
+.nfc-extra-action-label {
+  flex-shrink: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.nfc-extra-row-split {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.nfc-extra-row-split .nfc-extra-item {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+
+.nfc-extra-qr-trigger {
+  flex: 0 0 auto;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
+}
+
+.nfc-extra-qr-trigger:hover {
+  background-color: var(--surface-subtle);
+  border-color: var(--text-muted);
+}
+
+.nfc-extra-qr-trigger:active {
+  opacity: 0.85;
+}
+
+.nfc-extra-qr-img {
+  display: block;
+  max-width: 220px;
+  max-height: 220px;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.nfc-extra-item:focus-visible,
+.nfc-extra-qr-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#extra-qr-dialog .nfc-qr-title {
+  overflow-wrap: anywhere;
+}
+
+#extra-qr-dialog .nfc-qr-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+#extra-qr-dialog .nfc-qr-actions .nfc-util-btn {
+  flex: 1 1 0;
+}
+
+#extra-qr-dialog [hidden] {
+  display: none;
+}

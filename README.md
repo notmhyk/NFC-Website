@@ -246,3 +246,24 @@ Full upstream URLs and copyright notices are recorded in `public/icons/LICENSES.
 - **Sessions**: Signing in at `/admin/login` verifies your password against `ADMIN_PASSWORD` using a constant-time comparison and sets an `nfc_session` cookie signed with HMAC-SHA256 using `SESSION_SECRET`. The cookie is `HttpOnly`, `Secure`, `SameSite=Strict`, and expires after 24 hours (`Max-Age=86400`). Both `/admin` pages and `/api/clients` endpoints reject requests without a valid session cookie.
 - **Login rate limiting**: Failed logins are tracked per client IP (stored as a SHA-256 hash in the `login_attempts` D1 table). After 5 failed attempts within 15 minutes, further login attempts from that IP are blocked for 15 minutes with HTTP `429`. A successful login clears the counter.
 - **Active / disabled toggle**: Each client has an active toggle in `/admin`. Turning a card off immediately stops public access (`GET /{slug}` returns HTTP `410` "Card unavailable" and `GET /api/vcard/{slug}` returns HTTP `404`) without deleting the client's data, so the card can be re-enabled later.
+
+## Additional Link and Contact Types
+
+In addition to the built-in contact fields, core social links, and custom links, each client card supports up to 30 extra typed links across 77 platforms in `/admin`. Each entry uses one of three actions on the public card:
+
+- **Open link**: Opens the platform profile, page, or chat link directly.
+- **Copy value**: Copies an ID, username, account number, or text value to the clipboard on tap.
+- **Show QR**: Opens a QR popup for uploaded QR images (such as GCash, Maya, Bank Transfer, or WeChat) or generates a QR code from text or a URL. Payment and WeChat entries support copying a value, showing an uploaded QR image, or both on the same row.
+
+Supported categories and platforms:
+
+- **Messaging**: Viber, Telegram, Signal, LINE, KakaoTalk, WeChat, Skype.
+- **Social**: Threads, Snapchat, Pinterest, Reddit, Tumblr, Bluesky, Mastodon, Truth Social, Vimeo.
+- **Gaming**: Discord Server, Discord User, Twitch, Kick, Steam, Roblox, Facebook Gaming, itch.io, Rumble, Trovo, Xbox, PlayStation, Epic Games, Battle.net, Riot ID, Mobile Legends, Call of Duty Mobile, Genshin Impact, Game ID.
+- **Professional**: GitHub, GitLab, Behance, Dribbble, Medium, Substack, Notion, Google Drive, Calendly, Cal.com, Online Store, Fiverr, Upwork, Freelancer, OnlineJobs.ph, Google Reviews, Tripadvisor.
+- **Music and creators**: Spotify, Apple Music, SoundCloud, Bandcamp, Patreon, Ko-fi, Buy Me a Coffee, Etsy, Shopee, Lazada, TikTok Shop.
+- **Payments**: PayPal.me, Wise, Cash App, Venmo, GCash, Maya, Bank Transfer.
+- **Food and local**: GrabFood, foodpanda, Menu Link, Booking Page, Waze.
+- **Other**: Copy Value, Show QR.
+
+Existing clients, database tables (`schema.sql`), and existing links remain unchanged. 64 new local platform icons (87 SVG icons total) are stored in `public/icons/` and follow the same license credits recorded in `public/icons/LICENSES.txt`.

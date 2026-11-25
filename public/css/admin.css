@@ -1011,3 +1011,126 @@ label:focus-visible,
     font-size: 14px;
   }
 }
+
+/* More Platforms & Links (Additive Editor Rows) */
+#extra-links-section .repeatable-header {
+  flex-wrap: wrap;
+}
+
+#btn-add-extra-link {
+  min-height: 48px;
+}
+
+.extra-link-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  min-width: 0;
+}
+
+.extra-link-card.has-error {
+  border-color: var(--danger);
+}
+
+.extra-link-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: start;
+}
+
+.extra-link-type {
+  min-width: 0;
+}
+
+.extra-link-hint {
+  margin: 0;
+}
+
+.extra-link-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.extra-link-qr-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border);
+}
+
+.extra-link-qr-row[hidden] {
+  display: none;
+}
+
+.extra-link-qr-preview {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  overflow: hidden;
+}
+
+.extra-link-qr-preview[hidden] {
+  display: none;
+}
+
+.extra-link-qr-thumb {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  display: block;
+}
+
+.extra-link-qr-controls {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.extra-link-qr-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.extra-link-qr-buttons .btn {
+  min-height: 48px;
+}
+
+.extra-link-qr-input:focus-visible + label {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.extra-link-error {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .extra-link-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .extra-link-qr-row {
+    align-items: flex-start;
+  }
+
+  .extra-link-qr-controls {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+
+  .extra-link-qr-buttons .btn {
+    flex: 1 1 auto;
+  }
+}

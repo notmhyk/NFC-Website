@@ -836,6 +836,11 @@
       els.customLinksList.appendChild(createCustomLinkRow(link.label, link.url));
     });
 
+    // Extra platform links
+    if (window.AdminExtraLinks && typeof window.AdminExtraLinks.populate === 'function') {
+      window.AdminExtraLinks.populate(client && Array.isArray(client.extra_links) ? client.extra_links : []);
+    }
+
     // Appearance
     const color = (client && isValidHexColor(client.brand_color)) ? client.brand_color : '#141414';
     els.fieldBrandColor.value = color;
@@ -906,6 +911,9 @@
       maps_url: els.fieldMapsUrl.value.trim(),
       socials: socials,
       custom_links: customLinks,
+      extra_links: (window.AdminExtraLinks && typeof window.AdminExtraLinks.read === 'function')
+        ? window.AdminExtraLinks.read()
+        : [],
       theme: getSelectedTheme(),
       brand_color: isValidHexColor(brandColor) ? brandColor : brandColor || '#141414',
       is_active: els.fieldIsActive.checked
@@ -928,6 +936,10 @@
     for (let i = 0; i < invalidInputs.length; i += 1) {
       invalidInputs[i].classList.remove('is-invalid');
       invalidInputs[i].removeAttribute('aria-invalid');
+    }
+
+    if (window.AdminExtraLinks && typeof window.AdminExtraLinks.clearErrors === 'function') {
+      window.AdminExtraLinks.clearErrors();
     }
   }
 
@@ -954,6 +966,11 @@
       const msg = String(entries[i][1] || '');
       if (!msg) continue;
 
+      if (window.AdminExtraLinks && (key === 'extra_links' || key.indexOf('extra_links.') === 0)) {
+        summaryLines.push(key + ': ' + msg);
+        continue;
+      }
+
       let targetErr = null;
       if (/^[a-z0-9_.]+$/i.test(key)) {
         targetErr = els.clientForm.querySelector('[data-error-for="' + key + '"]');
@@ -978,6 +995,10 @@
       }
 
       summaryLines.push(key + ': ' + msg);
+    }
+
+    if (window.AdminExtraLinks && typeof window.AdminExtraLinks.showError === 'function') {
+      window.AdminExtraLinks.showError(fieldsMap);
     }
 
     if (summaryLines.length > 0) {
@@ -1227,6 +1248,14 @@
       parts.push('</section>');
     }
 
+    // Extra Platform Links
+    if (window.AdminExtraLinks && typeof window.AdminExtraLinks.renderPreviewHtml === 'function') {
+      const extraLinksMarkup = window.AdminExtraLinks.renderPreviewHtml(data.extra_links);
+      if (extraLinksMarkup) {
+        parts.push(extraLinksMarkup);
+      }
+    }
+
     // Utilities (Google Maps + Show QR)
     parts.push('<section class="nfc-utilities" aria-label="Card utilities">');
     if (data.maps_url) {
@@ -1264,6 +1293,14 @@
       });
       els.fieldFullName.focus();
       return;
+    }
+
+    if (window.AdminExtraLinks && typeof window.AdminExtraLinks.validateClientSide === 'function') {
+      const extraValidation = window.AdminExtraLinks.validateClientSide();
+      if (!extraValidation.ok) {
+        showFormErrors('Please fix the highlighted link fields.', extraValidation.fields);
+        return;
+      }
     }
 
     // When creating without a custom slug, omit empty slug so API auto-generates cleanly
@@ -1497,6 +1534,14 @@
 
   async function init() {
     hydrateStaticIcons();
+    if (window.AdminExtraLinks && typeof window.AdminExtraLinks.init === 'function') {
+      window.AdminExtraLinks.init({
+        container: document.getElementById('extra-links-list'),
+        addButton: document.getElementById('btn-add-extra-link'),
+        errorEl: els.clientForm.querySelector('[data-error-for="extra_links"]'),
+        onChange: renderLivePreview
+      });
+    }
     bindEvents();
     const ok = await checkSession();
     if (!ok) return;

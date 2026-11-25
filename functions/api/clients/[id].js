@@ -10,7 +10,11 @@ import {
   verifySameOrigin,
   requireJsonContentType,
 } from '../../../lib/auth.js';
-import { validateClientInput, rowToClientDTO } from '../../../lib/validation.js';
+import {
+  validateClientInput,
+  rowToClientDTO,
+  serializeSocialsForDb,
+} from '../../../lib/validation.js';
 
 /**
  * Strictly parses a route parameter as a positive base-10 integer.
@@ -163,7 +167,7 @@ export async function onRequestPut(context) {
         data.website,
         data.address,
         data.maps_url,
-        JSON.stringify(data.socials),
+        serializeSocialsForDb(data.socials, data.extra_links),
         JSON.stringify(data.custom_links),
         data.theme,
         data.brand_color,
