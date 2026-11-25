@@ -1,0 +1,69 @@
+# NFC Digital Card Generator - Device Requirements & Setup
+# ========================================================
+# This project uses plain HTML, CSS, vanilla JavaScript, and Cloudflare
+# Pages Functions with Cloudflare D1 (SQLite). There are no Python
+# dependencies, no frontend frameworks, and no build step. All 87 SVG
+# icons are already bundled inside public/icons/.
+
+# 1. REQUIRED DOWNLOADS FOR A NEW DEVICE
+# --------------------------------------
+# - Git (to clone and push the repository)
+#   Download: https://git-scm.com/downloads
+#
+# - Node.js LTS (v20.x or v22.x recommended; includes npm and npx)
+#   Download: https://nodejs.org
+#
+# - Cloudflare Wrangler CLI (v4+, installed via npm after Node.js)
+#   Install command:
+#     npm install -g wrangler
+#   (Or skip global install and prefix commands with "npx wrangler")
+#
+# - Modern web browser (Chrome, Edge, Firefox, or Safari)
+#   Used to test public cards and access the /admin dashboard.
+
+# 2. REQUIRED FOR LIVE DEPLOYMENT (FREE TIER)
+# -------------------------------------------
+# - Free Cloudflare account (no credit card required for Pages + D1 free tier)
+#   Sign up: https://dash.cloudflare.com/sign-up
+
+# 3. OPTIONAL (FOR PHYSICAL NFC CARDS)
+# ------------------------------------
+# - NFC Tools mobile app (free on iOS App Store / Google Play)
+#   Used to write client card URLs onto blank NTAG213 / NTAG215 / NTAG216 tags.
+
+# 4. OPTIONAL (ONLY IF ADDING NEW SVG ICONS LATER)
+# ------------------------------------------------
+# All 87 icons are already saved in public/icons/. You do NOT need to
+# install these to run or deploy the app:
+# - simple-icons (brand SVGs): https://www.npmjs.com/package/simple-icons
+# - lucide-static (UI SVGs):   https://www.npmjs.com/package/lucide-static
+
+# 5. QUICK START ON A NEW DEVICE
+# ------------------------------
+# Step 1: Clone the repository
+#   git clone https://github.com/notmhyk/NFC-Website.git
+#   cd NFC-Website
+#
+# Step 2: Install Wrangler CLI
+#   npm install -g wrangler
+#
+# Step 3: Create your local secrets file (.dev.vars)
+#   Windows PowerShell:
+#     Copy-Item .dev.vars.example .dev.vars
+#   macOS / Linux:
+#     cp .dev.vars.example .dev.vars
+#   Then edit .dev.vars and set ADMIN_PASSWORD and SESSION_SECRET.
+#   Generate a random SESSION_SECRET with:
+#     node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+#
+# Step 4: Initialize the local D1 database (and optional 2 sample cards)
+#   wrangler d1 execute nfc-cards-db --local --file=./schema.sql
+#   wrangler d1 execute nfc-cards-db --local --file=./seed.sql
+#
+# Step 5: Run the app locally
+#   wrangler pages dev public
+#   Open http://localhost:8788/john-magdangal and http://localhost:8788/admin
+#
+# Step 6: Deploy live to Cloudflare Pages (when ready)
+#   wrangler login
+#   wrangler pages deploy public
